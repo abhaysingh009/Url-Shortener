@@ -82,7 +82,8 @@ npm run test
 ## Screenshots
 
 <img width="400" height="450" alt="Screenshot 2026-04-01 191859" src="https://github.com/user-attachments/assets/b69419b5-e460-48b4-8a79-59ce346b572c" />
-<img width="400" height="450" alt="Screenshot 2026-04-01 192017" src="https://github.com/user-attachments/assets/cab6a725-6929-4091-8f80-125354afa591" />
+<!-- <img width="400" height="450" alt="Screenshot 2026-04-01 192017" src="https://github.com/user-attachments/assets/cab6a725-6929-4091-8f80-125354afa591" /> -->
+<img width="1745" height="888" alt="Screenshot 2026-04-01 201638" src="https://github.com/user-attachments/assets/0b676c93-c523-4b4e-afba-0c2fc5d9c08e" />
 
 
 
