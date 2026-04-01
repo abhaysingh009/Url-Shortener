@@ -9,9 +9,16 @@ export function getClientIp(request: Request) {
 }
 
 export function getRequestOrigin(request: Request) {
-  const envOrigin = process.env.NEXT_PUBLIC_BASE_URL;
-  if (envOrigin) {
-    return envOrigin.replace(/\/$/, "");
+  const forwardedHost = request.headers.get("x-forwarded-host")?.trim();
+  const host = forwardedHost || request.headers.get("host")?.trim();
+  const forwardedProto = request.headers.get("x-forwarded-proto")?.trim();
+
+  if (host) {
+    const protocol =
+      forwardedProto ||
+      (host.includes("localhost") || host.startsWith("127.0.0.1") ? "http" : "https");
+
+    return `${protocol}://${host}`.replace(/\/$/, "");
   }
 
   const origin = request.headers.get("origin");
@@ -19,7 +26,10 @@ export function getRequestOrigin(request: Request) {
     return origin.replace(/\/$/, "");
   }
 
-  const host = request.headers.get("host");
-  return host ? `https://${host}` : "http://localhost:3000";
-}
+  const envOrigin = process.env.NEXT_PUBLIC_BASE_URL;
+  if (envOrigin) {
+    return envOrigin.replace(/\/$/, "");
+  }
 
+  return "http://localhost:3000";
+}
