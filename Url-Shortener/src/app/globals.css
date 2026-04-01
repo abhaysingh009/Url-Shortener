@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0d0f;
+  --surface: rgba(15, 23, 42, 0.62);
+  --ink: #e6edf3;
+  --accent: #1ba098;
+  --accent-dark: #147a73;
+  --warn: #8a621d;
+  --danger: #a82323;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 20%, rgba(22, 163, 74, 0.14) 0%, rgba(22, 163, 74, 0) 45%),
+    radial-gradient(circle at 90% 0%, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0) 42%),
+    var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.glass-card {
+  background: linear-gradient(155deg, rgba(17, 24, 39, 0.85), rgba(15, 23, 42, 0.58));
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 22px 48px rgba(2, 6, 23, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 1.25rem;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(27, 160, 152, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 160, 152, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  animation: driftGrid 18s linear infinite;
+}
+
+.enter-up {
+  animation: enterUp 0.45s ease both;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -140%;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmer 2.8s ease-in-out infinite;
+}
+
+.pulse-dot {
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+.float-orb {
+  animation: floatOrb 9s ease-in-out infinite;
+}
+
+.float-orb-delay {
+  animation: floatOrbDelay 12s ease-in-out infinite;
+}
+
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.8);
+    opacity: 0.3;
+  }
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-12px) translateX(8px);
+  }
+}
+
+@keyframes floatOrbDelay {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(10px) translateX(-10px);
+  }
+}
+
+@keyframes driftGrid {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 24px 24px, 24px 24px;
+  }
+}
